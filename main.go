@@ -52,6 +52,7 @@ func repl() {
 	fmt.Println("go-lang REPL，输入 exit 退出")
 	sc := bufio.NewScanner(os.Stdin)
 	var buf []string
+	const maxBufLines = 200 // 多行语句不能无限攒下去，超过就清掉重来
 	for {
 		fmt.Print("> ")
 		if !sc.Scan() {
@@ -65,6 +66,11 @@ func repl() {
 			continue
 		}
 		// 多行：没遇到能独立求值的语句就继续累积。简单起见按分号/大括号判断。
+		if len(buf) >= maxBufLines {
+			fmt.Println("（输入太长，清空重来）")
+			buf = nil
+			continue
+		}
 		buf = append(buf, line)
 		src := strings.Join(buf, "\n")
 		p := newParser(src)
