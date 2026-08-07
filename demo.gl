@@ -1,0 +1,18 @@
+# go-lang 演示脚本
+let fact = fn(n) -> if n <= 1 { 1 } else { n * fact(n - 1) };
+print("阶乘 10 =", fact(10));
+
+let makeAdder = fn(x) -> fn(y) -> x + y;
+let add100 = makeAdder(100);
+print("闭包 add100(23) =", add100(23));
+
+let i = 0;
+let s = 0;
+while i < 100 {
+    s = s + i;
+    i = i + 1;
+}
+print("0 到 99 求和 =", s);
+
+print("中文长度 len(你好golang) =", len("你好golang"));
+print("根号 2 约等于", sqrt(2));
